@@ -1,31 +1,57 @@
-📝 PROJE DETAYLARI
+# 🧠 Mental Sağlık Geçmişi Tahminleme (2025)
 
-🧠 Mental Sağlık Geçmişi Tahminleme (2025)
+> Bu proje, 3 kişilik bir ekip tarafından okul kapsamında hazırlanmış bir **grup çalışmasıdır**.
 
-Amaç: Bireylerin yaşam tarzı, demografik bilgileri ve iş durumlarına dayanarak geçmişte ruhsal bir rahatsızlık yaşayıp yaşamadıklarını (History of Mental Illness) yüksek doğrulukla tahmin etmek.
+## 🎯 Amaç
 
-🛠️ Metodoloji ve Güncellemeler
-Model Seçimi: Veri setindeki karmaşık ilişkileri ve kategorik değişkenleri en iyi şekilde işlemek için Random Forest, KNN ve Lojistik Regresyon modelleri kullanılmıştır.
+Bireylerin yaşam tarzı, demografik bilgileri ve iş durumlarına dayanarak geçmişte ruhsal bir rahatsızlık yaşayıp yaşamadıklarını (`History of Mental Illness`) tahmin etmek.
 
-İstatistiksel Analiz: Özelliklerin hedef değişken üzerindeki etkisi incelenmiş, veri ön işleme aşamasında Label Encoding ve StandardScaler uygulanmıştır.
+## 📊 Veri Seti
 
-Karşılaştırma: Modeller arası performans ölçümü için doğruluk (accuracy), hassasiyet (precision) ve F1-skoru gibi metrikler kullanılmıştır.
+- **Kaynak:** [Depression Dataset – Anthony Therrien (Kaggle)](https://www.kaggle.com/datasets/anthonytherrien/depression-dataset)
+- **Lisans:** [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- **Boyut:** 413.768 kayıt, 16 sütun, eksik değer yok
+- **Hedef dağılımı:** %69,6 "Yok", %30,4 "Var"
+- **Not:** Veri seti sentetiktir, gerçek kişilere ait değildir.
 
-🏆 Sonuçlar
-Yapılan testler sonucunda modellerin başarı oranları şu şekildedir:
+Notebook'u çalıştırmak için `depression_data.csv.zip` dosyasını açıp `depression_data.csv` dosyasını `analiz.ipynb` ile aynı klasöre koyun.
 
-Random Forest: %100 (Eğitim verisinde mükemmel performans ve en iyi yorumlanabilirlik)
+## 🛠️ Metodoloji
 
-KNN (k=5): %99 (Çok güçlü performans)
+- **Modeller:** Random Forest, KNN ve Lojistik Regresyon
+- **Ön işleme:** Label Encoding, StandardScaler ve yeni özellikler (yaş grubu, gelir grubu, bileşik risk skoru, yaşam tarzı skoru)
+- **Veri bölme:** %80 eğitim, %20 test (stratified)
+- **Model ayarı:** 5 katlı çapraz doğrulama ile GridSearchCV
+- **Metrikler:** Accuracy, Recall, F1 ve AUC
 
-Lojistik Regresyon: %99 (Güçlü ve kararlı temel değer)
+## 🏆 Sonuçlar (Test Verisi)
 
-🔍 Önemli Bulgular
-En Güçlü Göstergeler: Özellik önemi analizi sonucunda İş Durumu (Occupation) ve Gelir Düzeyi (Income) değişkenlerinin mental sağlık geçmişi üzerinde en belirleyici faktörler olduğu saptanmıştır.
+| Model | Accuracy | Recall | F1 | AUC |
+|---|---|---|---|---|
+| Random Forest | %59,1 | %51,6 | 0,434 | **0,597** |
+| Lojistik Regresyon | %59,2 | %51,5 | 0,434 | 0,590 |
+| KNN (k=3) | %62,0 | %25,3 | 0,288 | 0,528 |
 
-Yaşam Tarzı Etkisi: Uyku düzeni ve fiziksel aktivite verilerinin model üzerindeki etkisi, anket tabanlı oldukları için beklenenden daha düşük çıkmıştır; bu da veri toplama yöntemi için önemli bir içgörü sağlamıştır.
+- En yüksek AUC değerine Random Forest ulaşmıştır.
+- KNN en yüksek doğruluğa sahip görünse de pozitif vakaların yalnızca %25,3'ünü yakalamıştır.
+- Verinin %69,6'sı "Yok" sınıfında olduğu için doğruluk tek başına yeterli bir ölçüt değildir. Modellerin ayırt etme gücü sınırlıdır.
 
-🚀 Gelecek Önerileri
-IoT Entegrasyonu: Modelin akıllı saat verileriyle (gerçek zamanlı uyku ve hareket) beslenmesi.
+## 🔍 Önemli Bulgular
 
-Mobil Sağlık Asistanı: Kullanıcıya özel "Mental Hava Durumu" tahmini yapan bir uygulama geliştirilmesi.
+- **En güçlü göstergeler:** Random Forest modelinde en belirleyici değişkenler Gelir (Income) ve İstihdam Durumu (Employment Status) olmuştur.
+- **Yaşam tarzı etkisi:** Uyku düzeni ve fiziksel aktivite verilerinin model üzerindeki etkisi düşük çıkmıştır.
+
+## ⚠️ Sınırlamalar
+
+Veri sentetik olduğu ve model performansı sınırlı kaldığı için sonuçlar klinik amaçla kullanılamaz. Proje eğitim amaçlıdır.
+
+## 🚀 Gelecek Önerileri
+
+- **IoT entegrasyonu:** Modelin akıllı saat verileriyle (gerçek zamanlı uyku ve hareket) beslenmesi.
+- **Mobil sağlık asistanı:** Kullanıcıya özel "Mental Hava Durumu" tahmini yapan bir uygulama geliştirilmesi.
+
+## 📁 Dosyalar
+
+- `analiz.ipynb`: Veri analizi ve modelleme kodu
+- `depression_data.csv.zip`: Veri seti
+- PDF dosyası: Proje sunumu
