@@ -14,7 +14,7 @@ Bireylerin yaşam tarzı, demografik bilgileri ve iş durumlarına dayanarak ge�
 - **Hedef dağılımı:** %69,6 "Yok", %30,4 "Var"
 - **Not:** Veri seti sentetiktir, gerçek kişilere ait değildir.
 
-Notebook'u çalıştırmak için `depression_data.csv.zip` dosyasını açıp `depression_data.csv` dosyasını `analiz.ipynb` ile aynı klasöre koyun.
+Notebook'u çalıştırmak için `depression_data.csv.zip` dosyasını açıp `depression_data.csv` dosyasını `Mental_Saglik_Tahmini_Analiz.ipynb` ile aynı klasöre koyun.
 
 ## 🛠️ Metodoloji
 
@@ -52,6 +52,6 @@ Veri sentetik olduğu ve model performansı sınırlı kaldığı için sonuçla
 
 ## 📁 Dosyalar
 
-- `analiz.ipynb`: Veri analizi ve modelleme kodu
+- `Mental_Saglik_Tahmini_Analiz.ipynb`: Veri analizi ve modelleme kodu
 - `depression_data.csv.zip`: Veri seti
-- PDF dosyası: Proje sunumu
+- `Mental_Saglik_Tahmini_Sunum.pdf`: Proje sunumu
